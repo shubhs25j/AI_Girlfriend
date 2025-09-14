@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Girlfriend 💖</title>
+    <link rel="stylesheet" href="/static/css/chat.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        window.GOOGLE_CLIENT_ID = "{{ google_client_id }}";
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <h1>AI Girlfriend</h1>
+                </div>
+                <p class="subtitle">Meet Your AI Girlfriend 💖</p>
+            </div>
+
+            <div class="login-content">
+                <div class="welcome-text">
+                    <h2>Welcome Back!</h2>
+                    <p>Sign in to continue your conversation with your AI girlfriend with long-term memory! 💕</p>
+                </div>
+
+                <div class="auth-options">
+                    <div id="g_id_onload"
+                         data-client_id="{{ google_client_id }}"
+                         data-context="signin"
+                         data-ux_mode="popup"
+                         data-callback="handleGoogleResponse"
+                         data-auto_prompt="false">
+                    </div>
+                    
+                    <div class="g_id_signin"
+                         data-type="standard"
+                         data-shape="rectangular"
+                         data-theme="outline"
+                         data-text="signin_with"
+                         data-size="large"
+                         data-logo_alignment="left">
+                    </div>
+                </div>
+
+                <div class="features-preview">
+                    <h3>What you'll get:</h3>
+                    <div class="feature-list">
+                        <div class="feature">
+                            <i class="fas fa-comments"></i>
+                            <span>Realistic chat with your AI girlfriend</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-memory"></i>
+                            <span>Long-term memory</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Conversation graph</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-language"></i>
+                            <span>Marathi responses</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleGoogleResponse(response) {
+            fetch('/auth/google', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    token: response.credential
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                window.location.href = '/';
+            })
+            .catch(error => {
+                console.error('Authentication error:', error);
+                alert('Authentication failed. Please try again.');
+            });
+        }
+    </script>
+</body>
+</html>
